@@ -1,0 +1,8 @@
+[
+  {"id": "billing-01", "title": "Changing your plan", "text": "You can upgrade or downgrade your Quillpad plan from Settings, Billing. Upgrades apply immediately and are prorated. Downgrades take effect at the end of the billing period."},
+  {"id": "billing-02", "title": "Refunds", "text": "Quillpad refunds annual plans within 14 days of purchase. Monthly plans are not refunded, but you can cancel at any time to stop the next charge."},
+  {"id": "sync-01", "title": "Sync conflicts", "text": "When two devices edit the same note offline, Quillpad keeps both versions and marks the newer one as a conflict copy. Open the note history to merge them."},
+  {"id": "export-01", "title": "Exporting notes", "text": "Export notes as Markdown or PDF from File, Export. A full workspace export produces a zip archive with one Markdown file per note and an attachments folder."},
+  {"id": "security-01", "title": "Two-factor authentication", "text": "Turn on two-factor authentication in Settings, Security. Quillpad supports authenticator apps and hardware security keys. Recovery codes are shown once, so store them safely."},
+  {"id": "sharing-01", "title": "Sharing a notebook", "text": "Share a notebook by inviting people by email from the Share button. Viewers can read and comment; editors can change notes. Public links can be disabled by workspace admins."}
+]

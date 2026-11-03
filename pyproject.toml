@@ -1,0 +1,19 @@
+[project]
+name = "learn-langfuse"
+version = "1.0.0"
+description = "Starter project for the learn-langfuse guide: a support assistant instrumented with the Langfuse Python SDK"
+readme = "README.md"
+authors = [{ name = "Manthan Ankolekar" }]
+license = { text = "MIT" }
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
