@@ -530,9 +530,7 @@ def build_langfuse(settings: Settings, **overrides: Any) -> Langfuse:
 ```python
 def answer(self, question: str, *, user_id: str | None = None, session_id: str | None = None) -> AnswerResult:
     lf = self.langfuse
-    with propagate_attributes(
-        user_id=user_id, session_id=session_id, tags=["support"], trace_name="support-request"
-    ):
+    with propagate_attributes(user_id=user_id, session_id=session_id, tags=["support"], trace_name="support-request"):
         with lf.start_as_current_observation(
             name="support-request", as_type="agent", input={"question": question}
         ) as root:
@@ -1028,9 +1026,7 @@ with langfuse.start_as_current_observation(
 ) as gateway:
     outgoing = {"trace_id": gateway.trace_id, "parent_span_id": gateway.id}
 
-with langfuse.start_as_current_observation(
-    name="fulfilment-worker", as_type="span", trace_context=outgoing
-) as worker:
+with langfuse.start_as_current_observation(name="fulfilment-worker", as_type="span", trace_context=outgoing) as worker:
     worker.update(output="order packed")
 
 print("one trace:", trace_id, langfuse.get_trace_url(trace_id=trace_id))
@@ -1433,7 +1429,9 @@ def mask_otel_spans(*, params: MaskOtelSpansParams) -> Optional[MaskOtelSpansRes
     for identifier, span in params.spans.items():
         changed = {}
         for key, value in span.attributes.items():
-            if key.startswith(("gen_ai.prompt", "gen_ai.completion", "input.value", "output.value")) and isinstance(value, str):
+            if key.startswith(("gen_ai.prompt", "gen_ai.completion", "input.value", "output.value")) and isinstance(
+                value, str
+            ):
                 cleaned = redact_text(value)
                 if cleaned != value:
                     changed[key] = cleaned
@@ -1460,9 +1458,9 @@ Keep it fast and deterministic: it runs on the exporter thread (and on the calle
 from langfuse import Langfuse
 
 langfuse = Langfuse(
-    environment="production",   # or LANGFUSE_TRACING_ENVIRONMENT
+    environment="production",  # or LANGFUSE_TRACING_ENVIRONMENT
     release="2026.11.03-4f2a9c1",  # or LANGFUSE_RELEASE; CI variables are picked up automatically
-    sample_rate=0.25,           # or LANGFUSE_SAMPLE_RATE
+    sample_rate=0.25,  # or LANGFUSE_SAMPLE_RATE
 )
 ```
 
@@ -1640,8 +1638,8 @@ langfuse.create_prompt(
 ```python
 prompt = langfuse.get_prompt(
     "support-answer",
-    label="production",          # default; or version=7 to pin
-    cache_ttl_seconds=300,       # default 60, or LANGFUSE_PROMPT_CACHE_DEFAULT_TTL_SECONDS
+    label="production",  # default; or version=7 to pin
+    cache_ttl_seconds=300,  # default 60, or LANGFUSE_PROMPT_CACHE_DEFAULT_TTL_SECONDS
     fallback="Answer the question: {{question}}",
 )
 text = prompt.compile(product="Quillpad", context="...", question="How do refunds work?")
